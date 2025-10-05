@@ -1,43 +1,1758 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Space Habitat Design Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --nasa-blue: #0B3D91;
+            --nasa-red: #FC3D21;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text-light: #e6e6e6;
+            --text-muted: #b8b8b8;
+            --accent-color: #4cc9f0;
+            --success-color: #4ade80;
+            --border-color: #2d3748;
+            --selected-color: #3a506b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(to bottom, var(--dark-bg), #0f1123);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nasa-logo {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--accent-color), white);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .status-banner {
+            background-color: var(--nasa-red);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(252, 61, 33, 0.3);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 1100px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .config-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .section-title {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.2rem;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .option-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .option-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .option-card.selected {
+            border-color: var(--accent-color);
+            background-color: var(--selected-color);
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+        
+        .option-card h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option-card h3 i {
+            color: var(--accent-color);
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        
+        .slider-container {
+            margin-bottom: 15px;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+        
+        .slider-value {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--border-color);
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .shape-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .shape-option {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .shape-option:hover {
+            border-color: var(--accent-color);
+        }
+        
+        .shape-option.selected {
+            border-color: var(--accent-color);
+            background-color: var(--selected-color);
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+        
+        .shape-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+        
+        .dimensions-display {
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.1), rgba(11, 61, 145, 0.2));
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+        }
+        
+        .dimension-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+        
+        .dimension-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .habitat-visualization {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .habitat-visual {
+            height: 300px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+            max-width: 800px;
+        }
+        
+        .habitat-interior {
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            right: 5%;
+            bottom: 10%;
+            background-color: rgba(76, 201, 240, 0.1);
+            border: 1px dashed var(--accent-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 10px;
+        }
+        
+        .zone {
+            height: 80%;
+            background-color: rgba(76, 201, 240, 0.2);
+            border: 1px solid var(--accent-color);
+            border-radius: 4px;
+            flex: 1;
+            margin: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .habitat-dimension {
+            position: absolute;
+            background-color: var(--card-bg);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+        }
+        
+        .length-dim {
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .diameter-dim {
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, var(--card-bg), #1a2b4a);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .summary-item {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .summary-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+        
+        .summary-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--nasa-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0a2f7a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(76, 201, 240, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* 3D Visualization Styles */
+        .visualization-3d {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .visualization-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .visualization-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .view-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .view-btn {
+            padding: 8px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn:hover {
+            background-color: rgba(76, 201, 240, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .view-btn.active {
+            background-color: var(--accent-color);
+            color: var(--dark-bg);
+            border-color: var(--accent-color);
+        }
+        
+        #habitat-3d {
+            width: 100%;
+            height: 400px;
+            background-color: #0a0a1a;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .habitat-3d-model {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        
+        .habitat-cylinder {
+            width: 160px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+        }
+        
+        .cylinder-body {
+            width: 160px;
+            height: 300px;
+            background: linear-gradient(to bottom, #4cc9f0, #0B3D91);
+            border-radius: 80px;
+            position: absolute;
+            opacity: 0.8;
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.5);
+        }
+        
+        .zone-marker {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background-color: rgba(252, 61, 33, 0.7);
+            left: 0;
+        }
+        
+        .zone-label {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transform: translateX(-120%);
+            white-space: nowrap;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotateY(0); }
+            to { transform: rotateY(360deg); }
+        }
+        
+        .controls-3d {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .control-3d-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(76, 201, 240, 0.3);
+            border: 1px solid var(--accent-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-3d-btn:hover {
+            background-color: rgba(76, 201, 240, 0.6);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        
+        .modal-title {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .config-preview {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .config-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .config-label {
+            color: var(--text-muted);
+        }
+        
+        .config-value {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .shape-options {
+                flex-direction: column;
+            }
+            /* Warning System Styles */
+.warning-alert
+ {
+    background: linear-gradient(135deg, rgba(252, 61, 33, 0.2), rgba(252, 61, 33, 0.1));
+    border: 2px solid var(--nasa-red);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    display: none;
+    animation: pulse-warning 2s infinite;
+}
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+.warning-alert.show {
+    display: block;
+}
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+.warning-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--nasa-red);
+    font-weight: bold;
+}
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+.warning-header i {
+    font-size: 1.2rem;
+}
+
+.warning-content {
+    color: var(--text-light);
+    line-height: 1.5;
+}
+
+.warning-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.metric-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+.metric-value {
+    font-weight: bold;
+}
+
+.metric-ok {
+    color: var(--success-color);
+}
+
+.metric-warning {
+    color: var(--nasa-red);
+}
+
+@keyframes pulse-warning {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* Crew comfort indicators */
+.crew-comfort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.comfort-level {
+    flex: 1;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.comfort-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.comfort-good { background: var(--success-color); }
+.comfort-warning { background: #ffa500; }
+.comfort-critical { background: var(--nasa-red); }
+
+.comfort-label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    min-width: 80px;
+    text-align: right;
+}
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nasa-logo">
+                <i class="fas fa-rocket"></i> NASA
+            </div>
+            <h1>Space Habitat Design Tool</h1>
+            <p class="subtitle">Design and visualize space habitats for Moon, Mars, and deep space missions.</p>
+            <div class="status-banner">
+                <i class="fas fa-exclamation-circle"></i> Artemis Mission Ready
+            </div>
+        </header>
+        
+        <div class="dashboard">
+            <div>
+                <section class="config-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-cogs"></i> Habitat Configuration
+                    </h2>
+                    
+                    <div class="options-grid">
+                        <div class="option-card selected">
+                            <h3><i class="fas fa-cube"></i> Rigid Structure</h3>
+                            <p>Rigid structure launched from Earth</p>
+                            <ul class="feature-list">
+                                <li>High durability</li>
+                                <li>Proven technology</li>
+                                <li>Limited volume</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="option-card">
+                            <h3><i class="fas fa-expand-arrows-alt"></i> Inflatable</h3>
+                            <p>Deployed in space for maximum volume</p>
+                            <ul class="feature-list">
+                                <li>Large interior space</li>
+                                <li>Lightweight</li>
+                                <li>Radiation protection</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="option-card">
+                            <h3><i class="fas fa-mountain"></i> In-Situ</h3>
+                            <p>Built using local planetary resources</p>
+                            <ul class="feature-list">
+                                <li>Local materials</li>
+                                <li>Geolated</li>
+                                <li>Future technology</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="config-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-shapes"></i> Habitat Shape & Dimensions
+                    </h2>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Habitat Shape</label>
+                        <div class="shape-options">
+                            <div class="shape-option selected">
+                                <div class="shape-icon">
+                                    <i class="fas fa-vector-square"></i>
+                                </div>
+                                <div>Cylindrical</div>
+                            </div>
+                            <div class="shape-option">
+                                <div class="shape-icon">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+                                <div>Modular</div>
+                            </div>
+                            <div class="shape-option">
+                                <div class="shape-icon">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                                <div>Spherical</div>
+                            </div>
+                            <div class="shape-option">
+                                <div class="shape-icon">
+                                    <i class="fas fa-circle-notch"></i>
+                                </div>
+                                <div>Torus</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Habitat Length</span>
+                                    <span class="slider-value" id="length-value">10m</span>
+                                </div>
+                                <input type="range" min="5" max="30" value="10" class="slider" id="length-slider">
+                            </div>
+                            
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Habitat Diameter</span>
+                                    <span class="slider-value" id="diameter-value">8m</span>
+                                </div>
+                                <input type="range" min="3" max="20" value="8" class="slider" id="diameter-slider">
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Number of Zones</span>
+                                    <span class="slider-value" id="zones-value">4</span>
+                                </div>
+                                <input type="range" min="1" max="8" value="4" class="slider" id="zones-slider">
+                            </div>
+                            
+                            <div class="dimensions-display">
+                                <div class="dimension-value" id="volume-value">502.7 m³</div>
+                                <div class="dimension-label">Total Volume</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <div>
+                <section class="config-section">
+    <h2 class="section-title">
+        <i class="fas fa-map-marker-alt"></i> Mission Destination
+    </h2>
+    
+    <div class="options-grid">
+        <div class="option-card selected">
+            <h3><i class="fas fa-moon"></i> Moon</h3>
+            <p>Lunar surface mission</p>
+            <div class="feature-list">
+                <div><strong>Payload Limits:</strong> 15m diameter, 10m length</div>
+            </div>
+        </div>
+        
+        <div class="option-card">
+            <h3><i class="fas fa-globe-americas"></i> Mars</h3>
+            <p>Martian surface mission</p>
+            <div class="feature-list">
+                <div><strong>Payload Limits:</strong> 5m diameter, 12m length</div>
+            </div>
+        </div>
+        
+        <div class="option-card">
+            <h3><i class="fas fa-satellite"></i> LEO</h3>
+            <p>Low Earth Orbit mission</p>
+            <div class="feature-list">
+                <div><strong>Payload Limits:</strong> 8m diameter, 11m length</div>
+            </div>
+        </div>
+        
+        <div class="option-card">
+            <h3><i class="fas fa-infinity"></i> Deep Space</h3>
+            <p>Orbital or transit mission</p>
+            <div class="feature-list">
+                <div><strong>Payload Limits:</strong> 8m diameter, 15m length</div>
+            </div>
+        </div>
+    </div>
+</section>
+                
+                <section class="config-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-users"></i> Crew Configuration
+                    </h2>
+                    
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Crew Size</span>
+                                    <span class="slider-value" id="crew-value">4 astronauts</span>
+                                </div>
+                                <input type="range" min="1" max="12" value="4" class="slider" id="crew-slider">
+                            </div>
+                            
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Mission Duration</span>
+                                    <span class="slider-value" id="duration-value">6 months</span>
+                                </div>
+                                <input type="range" min="1" max="36" value="6" class="slider" id="duration-slider">
+                            </div>
+                        </div>
+                        
+                        <div class="dimensions-display">
+                            <div class="dimension-value" id="volume-per-astronaut">95.3 m³</div>
+                            <div class="dimension-label">Volume per Astronaut</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="summary-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-list"></i> Habitat Summary
+                    </h2>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <div class="summary-value" id="summary-volume">502.7 m³</div>
+                            <div class="summary-label">Total Volume</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value" id="summary-zones">4</div>
+                            <div class="summary-label">Zones</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value" id="summary-crew">4</div>
+                            <div class="summary-label">Crew Size</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value" id="summary-duration">6 mo</div>
+                            <div class="summary-label">Mission Duration</div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="save-config-btn">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                        <button class="btn btn-secondary" id="export-report-btn">
+                            <i class="fas fa-file-export"></i> Export Report
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- 3D Visualization Panel -->
+        <section class="visualization-3d">
+            <h2 class="section-title">
+                <i class="fas fa-cube"></i> 3D Habitat Visualization
+            </h2>
+            
+            <p>Interactive 3D model of your configured habitat. Use controls to rotate and zoom.</p>
+            
+            <div class="visualization-container">
+                <div class="habitat-visualization">
+                    <h3 class="section-title" style="font-size: 1.2rem;">
+                        <i class="fas fa-eye"></i> 2D Layout
+                    </h3>
+                    
+                    <div class="habitat-visual">
+                        <div class="habitat-interior" id="habitat-interior">
+                            <!-- Zones will be added dynamically -->
+                        </div>
+                        <div class="habitat-dimension length-dim">Length: <span id="vis-length">10</span>m</div>
+                        <div class="habitat-dimension diameter-dim">Diameter: <span id="vis-diameter">8</span>m</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="section-title" style="font-size: 1.2rem;">
+                        <i class="fas fa-cube"></i> 3D Model
+                    </h3>
+                    
+                    <div id="habitat-3d">
+                        <div class="habitat-3d-model">
+                            <div class="habitat-cylinder">
+                                <div class="cylinder-body"></div>
+                                <!-- Zone markers will be added dynamically -->
+                            </div>
+                        </div>
+                        <div class="controls-3d">
+                            <div class="control-3d-btn" id="rotate-toggle">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div class="control-3d-btn" id="reset-view">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="external">External View</button>
+                        <button class="view-btn" data-view="internal">Internal View</button>
+                        <button class="view-btn" data-view="cutaway">Cutaway View</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Save Configuration Modal -->
+    <div class="modal" id="save-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-save"></i> Save Configuration</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter a name for your habitat configuration:</p>
+                <input type="text" id="config-name" placeholder="My Habitat Configuration" style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 4px; border: 1px solid var(--border-color); background-color: rgba(255,255,255,0.1); color: white;">
+                <div class="config-preview">
+                    <h4>Configuration Preview:</h4>
+                    <div class="config-item">
+                        <span class="config-label">Structure Type:</span>
+                        <span class="config-value" id="preview-structure">Rigid Structure</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Shape:</span>
+                        <span class="config-value" id="preview-shape">Cylindrical</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Dimensions:</span>
+                        <span class="config-value" id="preview-dimensions">10m × 8m</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Zones:</span>
+                        <span class="config-value" id="preview-zones">4</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Mission:</span>
+                        <span class="config-value" id="preview-mission">Moon</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Crew:</span>
+                        <span class="config-value" id="preview-crew">4 astronauts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-save">Cancel</button>
+                <button class="btn btn-primary" id="confirm-save">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Report Modal -->
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-file-export"></i> Export Report</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Select a format for your habitat report:</p>
+                <div style="display: flex; gap: 10px; margin: 15px 0;">
+                    <button class="btn btn-secondary export-format" data-format="pdf">PDF</button>
+                    <button class="btn btn-secondary export-format" data-format="html">HTML</button>
+                    <button class="btn btn-secondary export-format" data-format="json">JSON</button>
+                </div>
+                <div class="config-preview">
+                    <h4>Report Contents:</h4>
+                    <ul style="padding-left: 20px;">
+                        <li>Habitat specifications and dimensions</li>
+                        <li>3D visualization and 2D layout</li>
+                        <li>Crew and mission details</li>
+                        <li>Technical specifications</li>
+                        <li>Resource requirements</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-export">Cancel</button>
+                <button class="btn btn-primary" id="confirm-export">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Get DOM elements
+    const lengthSlider = document.getElementById('length-slider');
+    const lengthValue = document.getElementById('length-value');
+    const diameterSlider = document.getElementById('diameter-slider');
+    const diameterValue = document.getElementById('diameter-value');
+    const zonesSlider = document.getElementById('zones-slider');
+    const zonesValue = document.getElementById('zones-value');
+    const crewSlider = document.getElementById('crew-slider');
+    const crewValue = document.getElementById('crew-value');
+    const durationSlider = document.getElementById('duration-slider');
+    const durationValue = document.getElementById('duration-value');
+    const volumeValue = document.getElementById('volume-value');
+    const volumePerAstronaut = document.getElementById('volume-per-astronaut');
+    const habitatInterior = document.getElementById('habitat-interior');
+    const visLength = document.getElementById('vis-length');
+    const visDiameter = document.getElementById('vis-diameter');
+    
+    // Summary elements
+    const summaryVolume = document.getElementById('summary-volume');
+    const summaryZones = document.getElementById('summary-zones');
+    const summaryCrew = document.getElementById('summary-crew');
+    const summaryDuration = document.getElementById('summary-duration');
+    
+    // Option cards
+    const optionCards = document.querySelectorAll('.option-card');
+    const shapeOptions = document.querySelectorAll('.shape-option');
+    
+    // View controls
+    const viewButtons = document.querySelectorAll('.view-btn');
+    
+    // 3D Controls
+    const rotateToggle = document.getElementById('rotate-toggle');
+    const resetView = document.getElementById('reset-view');
+    const habitatCylinder = document.querySelector('.habitat-cylinder');
+    
+    // Button elements
+    const saveConfigBtn = document.getElementById('save-config-btn');
+    const exportReportBtn = document.getElementById('export-report-btn');
+    
+    // Modal elements
+    const saveModal = document.getElementById('save-modal');
+    const exportModal = document.getElementById('export-modal');
+    const closeModalButtons = document.querySelectorAll('.close-modal');
+    const cancelSaveBtn = document.getElementById('cancel-save');
+    const confirmSaveBtn = document.getElementById('confirm-save');
+    const cancelExportBtn = document.getElementById('cancel-export');
+    const confirmExportBtn = document.getElementById('confirm-export');
+    const exportFormatButtons = document.querySelectorAll('.export-format');
+    const configNameInput = document.getElementById('config-name');
+    
+    // Preview elements
+    const previewStructure = document.getElementById('preview-structure');
+    const previewShape = document.getElementById('preview-shape');
+    const previewDimensions = document.getElementById('preview-dimensions');
+    const previewZones = document.getElementById('preview-zones');
+    const previewMission = document.getElementById('preview-mission');
+    const previewCrew = document.getElementById('preview-crew');
+    
+    // State variables
+    let isRotating = true;
+    let currentView = 'external';
+    let selectedExportFormat = 'pdf';
+    
+    // Calculate volume based on dimensions (cylinder volume: πr²h)
+    function calculateVolume(length, diameter) {
+        const radius = diameter / 2;
+        return (Math.PI * Math.pow(radius, 2) * length).toFixed(1);
+    }
+    
+    // Update 3D visualization
+    function update3DVisualization() {
+        const length = parseInt(lengthSlider.value);
+        const diameter = parseInt(diameterSlider.value);
+        const numZones = parseInt(zonesSlider.value);
+        
+        // Update cylinder dimensions
+        habitatCylinder.style.height = `${length * 15}px`;
+        habitatCylinder.style.width = `${diameter * 20}px`;
+        
+        // Clear existing zone markers
+        const existingMarkers = document.querySelectorAll('.zone-marker, .zone-label');
+        existingMarkers.forEach(marker => marker.remove());
+        
+        // Add zone markers
+        const zoneHeight = length / numZones;
+        for (let i = 0; i < numZones; i++) {
+            const zonePosition = (i * zoneHeight * 15) + (zoneHeight * 15 / 2);
+            
+            // Create zone marker
+            const zoneMarker = document.createElement('div');
+            zoneMarker.className = 'zone-marker';
+            zoneMarker.style.top = `${zonePosition}px`;
+            habitatCylinder.appendChild(zoneMarker);
+            
+            // Create zone label
+            const zoneLabel = document.createElement('div');
+            zoneLabel.className = 'zone-label';
+            zoneLabel.textContent = `Zone ${i+1}`;
+            zoneLabel.style.top = `${zonePosition}px`;
+            habitatCylinder.appendChild(zoneLabel);
+        }
+        
+        // Update view based on current view setting
+        updateView();
+    }
+    
+    // Update view based on current view setting
+    function updateView() {
+        const cylinderBody = document.querySelector('.cylinder-body');
+        if (!cylinderBody) return;
+        
+        switch(currentView) {
+            case 'external':
+                cylinderBody.style.opacity = '0.8';
+                cylinderBody.style.background = 'linear-gradient(to bottom, #4cc9f0, #0B3D91)';
+                break;
+            case 'internal':
+                cylinderBody.style.opacity = '0.3';
+                cylinderBody.style.background = 'linear-gradient(to bottom, #0B3D91, #4cc9f0)';
+                break;
+            case 'cutaway':
+                cylinderBody.style.opacity = '0.5';
+                cylinderBody.style.background = 'repeating-linear-gradient(45deg, #4cc9f0, #4cc9f0 10px, #0B3D91 10px, #0B3D91 20px)';
+                break;
+        }
+    }
+    
+    // Toggle rotation
+    function toggleRotation() {
+        isRotating = !isRotating;
+        if (isRotating) {
+            habitatCylinder.style.animationPlayState = 'running';
+            rotateToggle.innerHTML = '<i class="fas fa-sync-alt"></i>';
+        } else {
+            habitatCylinder.style.animationPlayState = 'paused';
+            rotateToggle.innerHTML = '<i class="fas fa-play"></i>';
+        }
+    }
+    
+    // Reset view
+    function reset3DView() {
+        habitatCylinder.style.transform = 'rotateY(0)';
+    }
+    
+    // Update visualization zones
+    function updateZones(numZones) {
+        if (!habitatInterior) return;
+        habitatInterior.innerHTML = '';
+        for (let i = 1; i <= numZones; i++) {
+            const zone = document.createElement('div');
+            zone.className = 'zone';
+            zone.textContent = `Zone ${i}`;
+            habitatInterior.appendChild(zone);
+        }
+    }
+    
+    // Update all values based on slider inputs
+    function updateValues() {
+        const length = parseInt(lengthSlider.value);
+        const diameter = parseInt(diameterSlider.value);
+        const zones = parseInt(zonesSlider.value);
+        const crew = parseInt(crewSlider.value);
+        const duration = parseInt(durationSlider.value);
+        const volume = calculateVolume(length, diameter);
+        const volumePerPerson = (volume / crew).toFixed(1);
+        
+        // Update display values
+        if (lengthValue) lengthValue.textContent = `${length}m`;
+        if (diameterValue) diameterValue.textContent = `${diameter}m`;
+        if (zonesValue) zonesValue.textContent = zones;
+        if (crewValue) crewValue.textContent = `${crew} astronauts`;
+        if (durationValue) durationValue.textContent = `${duration} months`;
+        if (volumeValue) volumeValue.textContent = `${volume} m³`;
+        if (volumePerAstronaut) volumePerAstronaut.textContent = `${volumePerPerson} m³`;
+        
+        // Update visualization
+        if (visLength) visLength.textContent = length;
+        if (visDiameter) visDiameter.textContent = diameter;
+        updateZones(zones);
+        
+        // Update summary
+        if (summaryVolume) summaryVolume.textContent = `${volume} m³`;
+        if (summaryZones) summaryZones.textContent = zones;
+        if (summaryCrew) summaryCrew.textContent = crew;
+        if (summaryDuration) summaryDuration.textContent = `${duration} mo`;
+        
+        // Update 3D visualization
+        update3DVisualization();
+    }
+    
+    // Update preview in save modal
+    function updateSavePreview() {
+        if (!previewStructure || !previewShape || !previewDimensions || !previewZones || !previewMission || !previewCrew) return;
+        
+        // Get current configuration with null checks
+        const structureCard = document.querySelector('.option-card.selected');
+        const shapeOption = document.querySelector('.shape-option.selected');
+        const missionCard = document.querySelector('.config-section:nth-child(3) .option-card.selected');
+        
+        const structureType = structureCard ? structureCard.querySelector('h3').textContent : 'Not selected';
+        const shapeType = shapeOption ? shapeOption.querySelector('div:nth-child(2)').textContent : 'Not selected';
+        const missionType = missionCard ? missionCard.querySelector('h3').textContent : 'Not selected';
+        const length = lengthSlider ? lengthSlider.value : '0';
+        const diameter = diameterSlider ? diameterSlider.value : '0';
+        const zones = zonesSlider ? zonesSlider.value : '0';
+        const crew = crewSlider ? crewSlider.value : '0';
+        
+        // Update preview
+        previewStructure.textContent = structureType;
+        previewShape.textContent = shapeType;
+        previewDimensions.textContent = `${length}m × ${diameter}m`;
+        previewZones.textContent = zones;
+        previewMission.textContent = missionType;
+        previewCrew.textContent = `${crew} astronauts`;
+    }
+    
+    // Save configuration to localStorage
+    function saveConfiguration() {
+        if (!configNameInput) return;
+        
+        const configName = configNameInput.value || 'My Habitat Configuration';
+        updateSavePreview();
+        
+        // Get current configuration data with null checks
+        const structureCard = document.querySelector('.option-card.selected');
+        const shapeOption = document.querySelector('.shape-option.selected');
+        const missionCard = document.querySelector('.config-section:nth-child(3) .option-card.selected');
+        
+        const configData = {
+            name: configName,
+            timestamp: new Date().toISOString(),
+            structure: structureCard ? structureCard.querySelector('h3').textContent : 'Not selected',
+            shape: shapeOption ? shapeOption.querySelector('div:nth-child(2)').textContent : 'Not selected',
+            length: lengthSlider ? lengthSlider.value : '0',
+            diameter: diameterSlider ? diameterSlider.value : '0',
+            zones: zonesSlider ? zonesSlider.value : '0',
+            mission: missionCard ? missionCard.querySelector('h3').textContent : 'Not selected',
+            crew: crewSlider ? crewSlider.value : '0',
+            duration: durationSlider ? durationSlider.value : '0',
+            volume: volumeValue ? volumeValue.textContent : '0 m³'
+        };
+        
+        // Get existing configurations or initialize empty array
+        const existingConfigs = JSON.parse(localStorage.getItem('nasaHabitatConfigs') || '[]');
+        
+        // Check if configuration with same name already exists
+        const existingIndex = existingConfigs.findIndex(config => config.name === configName);
+        
+        if (existingIndex !== -1) {
+            // Update existing configuration
+            if (confirm(`A configuration named "${configName}" already exists. Do you want to overwrite it?`)) {
+                existingConfigs[existingIndex] = configData;
+            } else {
+                return; // User cancelled overwrite
+            }
+        } else {
+            // Add new configuration
+            existingConfigs.push(configData);
+        }
+        
+        // Save to localStorage
+        localStorage.setItem('nasaHabitatConfigs', JSON.stringify(existingConfigs));
+        
+        // Show success message
+        alert(`Configuration "${configName}" has been saved successfully!\n\nTotal saved configurations: ${existingConfigs.length}`);
+        if (saveModal) saveModal.style.display = 'none';
+        if (configNameInput) configNameInput.value = ''; // Clear input for next use
+    }
+    
+    // Export report as downloadable file
+    function exportReport() {
+        // Get current configuration data with null checks
+        const structureCard = document.querySelector('.option-card.selected');
+        const shapeOption = document.querySelector('.shape-option.selected');
+        const missionCard = document.querySelector('.config-section:nth-child(3) .option-card.selected');
+        
+        const configData = {
+            name: `NASA_Habitat_Report_${new Date().toISOString().split('T')[0]}`,
+            timestamp: new Date().toISOString(),
+            structure: structureCard ? structureCard.querySelector('h3').textContent : 'Not selected',
+            shape: shapeOption ? shapeOption.querySelector('div:nth-child(2)').textContent : 'Not selected',
+            dimensions: {
+                length: lengthSlider ? `${lengthSlider.value}m` : '0m',
+                diameter: diameterSlider ? `${diameterSlider.value}m` : '0m',
+                volume: volumeValue ? volumeValue.textContent : '0 m³'
+            },
+            zones: zonesSlider ? zonesSlider.value : '0',
+            mission: {
+                destination: missionCard ? missionCard.querySelector('h3').textContent : 'Not selected',
+                crew: crewSlider ? `${crewSlider.value} astronauts` : '0 astronauts',
+                duration: durationSlider ? `${durationSlider.value} months` : '0 months'
+            },
+            specifications: {
+                volumePerAstronaut: volumePerAstronaut ? volumePerAstronaut.textContent : '0 m³',
+                structureType: structureCard ? structureCard.querySelector('h3').textContent : 'Not selected',
+                missionReadiness: "Artemis Mission Ready"
+            }
+        };
+        
+        let content, mimeType, filename;
+        
+        switch(selectedExportFormat) {
+            case 'json':
+                content = JSON.stringify(configData, null, 2);
+                mimeType = 'application/json';
+                filename = `${configData.name}.json`;
+                break;
+                
+            case 'html':
+                content = generateHTMLReport(configData);
+                mimeType = 'text/html';
+                filename = `${configData.name}.html`;
+                break;
+                
+            case 'pdf':
+                // For PDF, we'll create an HTML version that users can print
+                content = generateHTMLReport(configData);
+                mimeType = 'text/html';
+                filename = `${configData.name}.html`;
+                break;
+        }
+        
+        // Create and trigger download
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        // Show success message
+        let message = `Your habitat report has been generated and downloaded as ${filename}`;
+        if (selectedExportFormat === 'pdf') {
+            message += '\n\nFor PDF format, please use your browser\'s "Print to PDF" feature on the downloaded HTML file.';
+        }
+        
+        alert(message);
+        if (exportModal) exportModal.style.display = 'none';
+    }
+    
+    // Helper function to generate HTML report
+    function generateHTMLReport(data) {
+        return `<!DOCTYPE html>
+<html>
+<head>
+    <title>${data.name}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; color: #333; }
+        .header { background: #0B3D91; color: white; padding: 20px; border-radius: 8px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .spec-item { display: flex; justify-content: space-between; margin: 10px 0; }
+        .nasa-logo { font-size: 24px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="nasa-logo">NASA</div>
+        <h1>Space Habitat Design Report</h1>
+        <p>Generated: ${new Date(data.timestamp).toLocaleString()}</p>
+    </div>
+    
+    <div class="section">
+        <h2>Mission Overview</h2>
+        <div class="spec-item">
+            <span>Destination:</span>
+            <span><strong>${data.mission.destination}</strong></span>
+        </div>
+        <div class="spec-item">
+            <span>Crew Size:</span>
+            <span><strong>${data.mission.crew}</strong></span>
+        </div>
+        <div class="spec-item">
+            <span>Mission Duration:</span>
+            <span><strong>${data.mission.duration}</strong></span>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>Habitat Specifications</h2>
+        <div class="spec-item">
+            <span>Structure Type:</span>
+            <span><strong>${data.structure}</strong></span>
+        </div>
+        <div class="spec-item">
+            <span>Habitat Shape:</span>
+            <span><strong>${data.shape}</strong></span>
+        </div>
+        <div class="spec-item">
+            <span>Length × Diameter:</span>
+            <span><strong>${data.dimensions.length} × ${data.dimensions.diameter}</strong></span>
+        </div>
+        <div class="spec-item">
+            <span>Total Volume:</span>
+            <span><strong>${data.dimensions.volume}</strong></span>
+        </div>
+        <div class="spec-item">
+            <span>Number of Zones:</span>
+            <span><strong>${data.zones}</strong></span>
+        </div>
+        <div class="spec-item">
+            <span>Volume per Astronaut:</span>
+            <span><strong>${data.specifications.volumePerAstronaut}</strong></span>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>Mission Status</h2>
+        <div class="spec-item">
+            <span>Readiness:</span>
+            <span style="color: #FC3D21; font-weight: bold;">${data.specifications.missionReadiness}</span>
+        </div>
+    </div>
+    
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; color: #666;">
+        <p>NASA Space Habitat Design Tool - Confidential</p>
+        <p>Report ID: ${data.timestamp}</p>
+    </footer>
+</body>
+</html>`;
+    }
+    
+    // Add this function to view saved configurations
+    function addLoadConfigurationsFeature() {
+        // Create a button to load saved configurations
+        const actionButtons = document.querySelector('.action-buttons');
+        if (!actionButtons) return;
+        
+        const loadConfigBtn = document.createElement('button');
+        loadConfigBtn.className = 'btn btn-secondary';
+        loadConfigBtn.innerHTML = '<i class="fas fa-folder-open"></i> Load Configuration';
+        loadConfigBtn.id = 'load-config-btn';
+        actionButtons.appendChild(loadConfigBtn);
+        
+        // Add event listener for the new button
+        loadConfigBtn.addEventListener('click', showLoadConfigModal);
+    }
+    
+    // Function to show load configuration modal
+    function showLoadConfigModal() {
+        const existingConfigs = JSON.parse(localStorage.getItem('nasaHabitatConfigs') || '[]');
+        
+        if (existingConfigs.length === 0) {
+            alert('No saved configurations found.');
+            return;
+        }
+        
+        let configList = 'Saved Configurations:\n\n';
+        existingConfigs.forEach((config, index) => {
+            configList += `${index + 1}. ${config.name} (${new Date(config.timestamp).toLocaleDateString()})\n`;
+            configList += `   Structure: ${config.structure}, Mission: ${config.mission}\n`;
+            configList += `   Dimensions: ${config.length}m × ${config.diameter}m, Zones: ${config.zones}\n\n`;
+        });
+        
+        const configIndex = prompt(`${configList}\nEnter the number of the configuration to load:`);
+        
+        if (configIndex && configIndex >= 1 && configIndex <= existingConfigs.length) {
+            loadConfiguration(existingConfigs[configIndex - 1]);
+        }
+    }
+    
+    // Function to load a configuration
+    function loadConfiguration(config) {
+        // Update all UI elements to match the saved configuration
+        document.querySelectorAll('.option-card').forEach(card => {
+            if (card.querySelector('h3').textContent === config.structure) {
+                card.click();
+            }
+        });
+        
+        document.querySelectorAll('.shape-option').forEach(shape => {
+            if (shape.querySelector('div:nth-child(2)').textContent === config.shape) {
+                shape.click();
+            }
+        });
+        
+        document.querySelectorAll('.config-section:nth-child(3) .option-card').forEach(card => {
+            if (card.querySelector('h3').textContent === config.mission) {
+                card.click();
+            }
+        });
+        
+        // Update sliders
+        if (lengthSlider) lengthSlider.value = config.length;
+        if (diameterSlider) diameterSlider.value = config.diameter;
+        if (zonesSlider) zonesSlider.value = config.zones;
+        if (crewSlider) crewSlider.value = config.crew;
+        if (durationSlider) durationSlider.value = config.duration;
+        
+        // Trigger update
+        updateValues();
+        
+        alert(`Configuration "${config.name}" loaded successfully!`);
+    }
+    
+    // Add event listeners to sliders
+    if (lengthSlider) lengthSlider.addEventListener('input', updateValues);
+    if (diameterSlider) diameterSlider.addEventListener('input', updateValues);
+    if (zonesSlider) zonesSlider.addEventListener('input', updateValues);
+    if (crewSlider) crewSlider.addEventListener('input', updateValues);
+    if (durationSlider) durationSlider.addEventListener('input', updateValues);
+    
+    // Add event listeners to option cards
+    optionCards.forEach(card => {
+        card.addEventListener('click', () => {
+            // Remove selected class from all cards in the same parent
+            card.parentElement.querySelectorAll('.option-card').forEach(c => {
+                c.classList.remove('selected');
+            });
+            // Add selected class to clicked card
+            card.classList.add('selected');
+        });
+    });
+    
+    // Add event listeners to shape options
+    shapeOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            // Remove selected class from all shape options
+            shapeOptions.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            // Add selected class to clicked option
+            option.classList.add('selected');
+        });
+    });
+    
+    // Add event listeners to view buttons
+    viewButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove active class from all buttons
+            viewButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Add active class to clicked button
+            button.classList.add('active');
+            // Update current view
+            currentView = button.getAttribute('data-view');
+            // Update 3D visualization
+            updateView();
+        });
+    });
+    
+    // Add event listeners to 3D controls
+    if (rotateToggle) rotateToggle.addEventListener('click', toggleRotation);
+    if (resetView) resetView.addEventListener('click', reset3DView);
+    
+    // Add event listeners to action buttons
+    if (saveConfigBtn) saveConfigBtn.addEventListener('click', () => {
+        updateSavePreview();
+        if (saveModal) saveModal.style.display = 'flex';
+    });
+    
+    if (exportReportBtn) exportReportBtn.addEventListener('click', () => {
+        if (exportModal) exportModal.style.display = 'flex';
+    });
+    
+    // Add event listeners to modal buttons
+    closeModalButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            if (saveModal) saveModal.style.display = 'none';
+            if (exportModal) exportModal.style.display = 'none';
+        });
+    });
+    
+    if (cancelSaveBtn) cancelSaveBtn.addEventListener('click', () => {
+        if (saveModal) saveModal.style.display = 'none';
+    });
+    
+    if (confirmSaveBtn) confirmSaveBtn.addEventListener('click', saveConfiguration);
+    
+    if (cancelExportBtn) cancelExportBtn.addEventListener('click', () => {
+        if (exportModal) exportModal.style.display = 'none';
+    });
+    
+    if (confirmExportBtn) confirmExportBtn.addEventListener('click', exportReport);
+    
+    // Add event listeners to export format buttons
+    exportFormatButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove active class from all buttons
+            exportFormatButtons.forEach(btn => {
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-secondary');
+            });
+            // Add active class to clicked button
+            button.classList.remove('btn-secondary');
+            button.classList.add('btn-primary');
+            // Update selected format
+            selectedExportFormat = button.getAttribute('data-format');
+        });
+    });
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', (event) => {
+        if (event.target === saveModal) {
+            if (saveModal) saveModal.style.display = 'none';
+        }
+        if (event.target === exportModal) {
+            if (exportModal) exportModal.style.display = 'none';
+        }
+    });
+    
+    // Initialize the visualization
+    updateValues();
+    
+    // Initialize the load configurations feature
+    addLoadConfigurationsFeature();
+    </script>
+</body>
 </html>
