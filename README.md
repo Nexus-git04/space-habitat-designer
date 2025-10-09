@@ -1,5 +1,6 @@
 # Getting Started with Create React App
-
+*DUE TO SOME TECNICAL ISSUES FROM OUR SIDE, AFTER UPLOADING THE PROJECT THE LINK FOR THE PRESENTATION STOPPED WORKING*
+*SO WE ARE PROVIDING THE LINK HERE* : https://1drv.ms/p/c/5253ae1176e72f11/ESxUnXcNwj9IvfLp8D9vK7oB8FR3KtWkAZdr6effixymGg?e=04dx1h
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
